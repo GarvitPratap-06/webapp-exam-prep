@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web App Dev – Exam Prep 🔥</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --panel: #111118;
+    --border: #1e1e2e;
+    --accent: #f5a623;
+    --accent2: #00e5ff;
+    --accent3: #7c3aed;
+    --text: #e8e8f0;
+    --muted: #6b6b80;
+    --code-bg: #0d0d1a;
+    --success: #22c55e;
+    --danger: #ef4444;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #0d0d1a 0%, #1a0a2e 50%, #0a1a1a 100%);
+    border-bottom: 2px solid var(--accent);
+    padding: 24px 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-badge {
+    background: var(--accent);
+    color: #000;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    letter-spacing: 2px;
+  }
+  .header h1 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
+  }
+  .header h1 span { color: var(--accent); }
+  .header-right {
+    margin-left: auto;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--accent2);
+    text-align: right;
+  }
+
+  /* TAB NAV */
+  .tabnav {
+    display: flex;
+    gap: 0;
+    background: var(--panel);
+    border-bottom: 2px solid var(--border);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabnav::-webkit-scrollbar { display: none; }
+  .tab {
+    padding: 14px 22px;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+    border-right: 1px solid var(--border);
+  }
+  .tab:hover { color: var(--text); background: rgba(255,255,255,0.03); }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); background: rgba(245,166,35,0.05); }
+
+  /* CONTENT */
+  .content { padding: 32px; max-width: 1100px; margin: 0 auto; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* MARKS BADGE */
+  .marks {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(245,166,35,0.12);
+    border: 1px solid rgba(245,166,35,0.3);
+    color: var(--accent);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    margin-bottom: 20px;
+  }
+
+  /* SECTION HEADER */
+  .sec-title {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    color: #fff;
+  }
+  .sec-title span { color: var(--accent); }
+  .sec-desc {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 28px;
+    line-height: 1.6;
+  }
+
+  /* CODE BLOCKS */
+  .code-block {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent2);
+    padding: 20px;
+    margin: 16px 0;
+    overflow-x: auto;
+    position: relative;
+  }
+  .code-block pre {
+    font-family: 'Space Mono', monospace;
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: #c8c8e8;
+    white-space: pre;
+  }
+  .code-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--accent2);
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+  .copy-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(0,229,255,0.1);
+    border: 1px solid rgba(0,229,255,0.3);
+    color: var(--accent2);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    padding: 4px 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .copy-btn:hover { background: rgba(0,229,255,0.2); }
+
+  /* STEP CARDS */
+  .step-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 20px 24px;
+    margin: 12px 0;
+    border-left: 4px solid var(--accent3);
+  }
+  .step-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent3);
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+  }
+  .step-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #fff;
+  }
+  .step-card p { color: var(--muted); font-size: 14px; line-height: 1.6; }
+
+  /* VIVA CARD */
+  .viva-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 20px;
+    margin: 10px 0;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .viva-card:hover { border-color: var(--accent); }
+  .viva-q {
+    font-size: 15px;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .viva-q .toggle { color: var(--accent); font-size: 18px; transition: transform 0.3s; }
+  .viva-card.open .toggle { transform: rotate(45deg); }
+  .viva-a {
+    margin-top: 14px;
+    color: #a0a0c0;
+    font-size: 14px;
+    line-height: 1.7;
+    display: none;
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+  }
+  .viva-card.open .viva-a { display: block; }
+
+  /* HIGHLIGHT */
+  .hl-orange { color: var(--accent); font-weight: 700; }
+  .hl-cyan { color: var(--accent2); font-weight: 700; }
+  .hl-purple { color: #a78bfa; font-weight: 700; }
+
+  /* TIPS BOX */
+  .tip-box {
+    background: rgba(34,197,94,0.06);
+    border: 1px solid rgba(34,197,94,0.25);
+    border-left: 4px solid var(--success);
+    padding: 16px 20px;
+    margin: 16px 0;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #a0d0a0;
+  }
+  .tip-box strong { color: var(--success); }
+
+  .warn-box {
+    background: rgba(239,68,68,0.06);
+    border: 1px solid rgba(239,68,68,0.25);
+    border-left: 4px solid var(--danger);
+    padding: 16px 20px;
+    margin: 16px 0;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #d0a0a0;
+  }
+  .warn-box strong { color: var(--danger); }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 28px 0;
+  }
+
+  /* QUICK REF GRID */
+  .quick-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .quick-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 18px;
+  }
+  .quick-card h4 {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+  }
+  .quick-card ul { list-style: none; }
+  .quick-card ul li {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: #9090b0;
+    padding: 3px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+  }
+  .quick-card ul li:last-child { border: none; }
+
+  /* LARAVEL STEPS */
+  .laravel-step {
+    display: flex;
+    gap: 16px;
+    margin: 10px 0;
+    padding: 16px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    align-items: flex-start;
+  }
+  .ls-num {
+    background: var(--accent);
+    color: #000;
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .ls-body h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; color: #fff; }
+  .ls-body p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .inline-code {
+    background: rgba(0,229,255,0.08);
+    color: var(--accent2);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 2px;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-badge">SEM IV</div>
+  <div>
+    <h1>Web App Dev <span>Exam Prep</span></h1>
+  </div>
+  <div class="header-right">
+    Roll No: 2408017<br>
+    Duration: 3 hrs | 48 marks practical
+  </div>
+</div>
+
+<nav class="tabnav">
+  <div class="tab active" onclick="showTab('xml')">Q1a · XML (5M)</div>
+  <div class="tab" onclick="showTab('bootstrap')">Q1b · Bootstrap (5M)</div>
+  <div class="tab" onclick="showTab('php')">Q2a · PHP CRUD (9M)</div>
+  <div class="tab" onclick="showTab('storage')">Q2b · Storage/AJAX (6M)</div>
+  <div class="tab" onclick="showTab('laravel')">Q2c · Laravel MVC (12M)</div>
+  <div class="tab" onclick="showTab('js')">Q3 · JavaScript (10M)</div>
+  <div class="tab" onclick="showTab('viva')">Viva (16M)</div>
+</nav>
+
+<!-- ===== Q1a XML ===== -->
+<div class="content">
+<div class="section active" id="xml">
+  <div class="marks">Q1a · 5 MARKS</div>
+  <div class="sec-title">XML <span>Document</span></div>
+  <div class="sec-desc">They will ask you to write XML with elements like &lt;article&gt;, &lt;paragraph&gt;, &lt;text&gt;. Just remember — XML is about creating your own tags to organise data. No logic, no styling. Just structure.</div>
+
+  <div class="tip-box">
+    <strong>Key Rule:</strong> Every XML file starts with <code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;</code>. Every opening tag must have a closing tag. Tags are CASE SENSITIVE. Root element wraps everything.
+  </div>
+
+  <div class="code-label">BOOKSTORE EXAMPLE (from your journal)</div>
+  <div class="code-block">
+    <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+    <pre>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;bookstore&gt;
+
+  &lt;book category="cooking"&gt;
+    &lt;title lang="en"&gt;Everyday Italian&lt;/title&gt;
+    &lt;author&gt;Giada De Laurentiis&lt;/author&gt;
+    &lt;year&gt;2005&lt;/year&gt;
+    &lt;price&gt;30.00&lt;/price&gt;
+  &lt;/book&gt;
+
+  &lt;book category="web"&gt;
+    &lt;title lang="en"&gt;Learning XML&lt;/title&gt;
+    &lt;author&gt;Erik T. Ray&lt;/author&gt;
+    &lt;year&gt;2003&lt;/year&gt;
+    &lt;price&gt;39.95&lt;/price&gt;
+  &lt;/book&gt;
+
+&lt;/bookstore&gt;</pre>
+  </div>
+
+  <div class="code-label">IF THEY ASK FOR ARTICLE / PARAGRAPH / TEXT STRUCTURE</div>
+  <div class="code-block">
+    <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+    <pre>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;newspaper&gt;
+
+  &lt;article id="1" category="technology"&gt;
+    &lt;title&gt;Rise of Artificial Intelligence&lt;/title&gt;
+    &lt;author&gt;Garvit Naik&lt;/author&gt;
+    &lt;date&gt;2025-04-27&lt;/date&gt;
+
+    &lt;paragraph&gt;
+      &lt;text&gt;Artificial Intelligence is transforming the world.&lt;/text&gt;
+    &lt;/paragraph&gt;
+
+    &lt;paragraph&gt;
+      &lt;text&gt;Machine learning is a subset of AI used widely.&lt;/text&gt;
+    &lt;/paragraph&gt;
+
+  &lt;/article&gt;
+
+  &lt;article id="2" category="sports"&gt;
+    &lt;title&gt;India Wins Cricket World Cup&lt;/title&gt;
+    &lt;author&gt;Rahul Sharma&lt;/author&gt;
+    &lt;date&gt;2025-03-10&lt;/date&gt;
+
+    &lt;paragraph&gt;
+      &lt;text&gt;India defeated Australia in the final match.&lt;/text&gt;
+    &lt;/paragraph&gt;
+
+  &lt;/article&gt;
+
+&lt;/newspaper&gt;</pre>
+  </div>
+
+  <div class="quick-grid">
+    <div class="quick-card">
+      <h4>XML RULES TO REMEMBER</h4>
+      <ul>
+        <li>Always have ONE root element</li>
+        <li>All tags must be closed</li>
+        <li>Tags are case-sensitive</li>
+        <li>Attributes need quotes</li>
+        <li>No spaces in tag names</li>
+        <li>Comments: &lt;!-- like this --&gt;</li>
+      </ul>
+    </div>
+    <div class="quick-card">
+      <h4>COMMON TAG TYPES</h4>
+      <ul>
+        <li>&lt;root&gt; → wraps everything</li>
+        <li>&lt;article&gt; → one article</li>
+        <li>&lt;paragraph&gt; → para block</li>
+        <li>&lt;text&gt; → actual content</li>
+        <li>&lt;title&gt; → heading</li>
+        <li>attribute="value" → extra info</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Q1b BOOTSTRAP ===== -->
+<div class="section" id="bootstrap">
+  <div class="marks">Q1b · 5 MARKS</div>
+  <div class="sec-title">Bootstrap <span>Basics</span></div>
+  <div class="sec-desc">Bootstrap is a CSS framework for making pages look nice quickly. They'll likely ask for grid layout, navbar, cards, buttons, or forms. Remember to link Bootstrap CDN first!</div>
+
+  <div class="warn-box">
+    <strong>Offline docs available in exam!</strong> So don't panic. But make sure you know the structure — container → row → col-md-X.
+  </div>
+
+  <div class="code-label">BOOTSTRAP STARTER TEMPLATE (memorise this!)</div>
+  <div class="code-block">
+    <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+    <pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;Bootstrap Page&lt;/title&gt;
+  &lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"&gt;
+  &lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;!-- YOUR CODE HERE --&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+  </div>
+
+  <div class="code-label">GRID LAYOUT (3 equal columns)</div>
+  <div class="code-block">
+    <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+    <pre>&lt;div class="container"&gt;
+  &lt;div class="row"&gt;
+    &lt;div class="col-md-4" style="background:lightblue"&gt;Column 1&lt;/div&gt;
+    &lt;div class="col-md-4" style="background:lightgreen"&gt;Column 2&lt;/div&gt;
+    &lt;div class="col-md-4" style="background:lightyellow"&gt;Column 3&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+  </div>
+
+  <div class="code-label">NAVBAR</div>
+  <div class="code-block">
+    <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+    <pre>&lt;nav class="navbar navbar-expand-lg navbar-dark bg-dark"&gt;
+  &lt;div class="container"&gt;
+    &lt;a class="navbar-brand" href="#"&gt;MyWebsite&lt;/a&gt;
+    &lt;div class="navbar-nav"&gt;
+      &lt;a class="nav-link" href="#"&gt;Home&lt;/a&gt;
+      &lt;a class="nav-link" href="#"&gt;About&lt;/a&gt;
+      &lt;a class="nav-link" href="#"&gt;Contact&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</pre>
+  </div>
+
+  <div class="code-label">CARD + BUTTON EXAMPLE</div>
+  <div class="code-block">
+    <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+    <pre>&lt;div class="container mt-4"&gt;
+  &lt;div class="card" style="width: 300px"&gt;
+    &lt;div class="card-body"&gt;
+      &lt;h5 class="card-title"&gt;Student Info&lt;/h5&gt;
+      &lt;p class="card-text"&gt;Name: Garvit Naik&lt;/p&gt;
+      &lt;a href="#" class="btn btn-primary"&gt;View&lt;/a&gt;
+      &lt;a href="#" class="btn btn-danger"&gt;Delete&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+  </div>
+
+  <div class="quick-grid">
+    <div class="quick-card">
+      <h4>BOOTSTRAP CLASSES</h4>
+      <ul>
+        <li>container / container-fluid</li>
+        <li>row → must be inside container</li>
+        <li>col-md-4 (4/12 columns)</li>
+        <li>col-md-6 (half width)</li>
+        <li>col-md-12 (full width)</li>
+        <li>mt-2, mb-3, p-4 (spacing)</li>
+      </ul>
+    </div>
+    <div class="quick-card">
+      <h4>BUTTON CLASSES</h4>
+      <ul>
+        <li>btn btn-primary (blue)</li>
+        <li>btn btn-success (green)</li>
+        <li>btn btn-danger (red)</li>
+        <li>btn btn-warning (yellow)</li>
+        <li>btn btn-secondary (grey)</li>
+        <li>btn btn-outline-dark</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Q2a PHP CRUD ===== -->
+<div class="section" id="php">
+  <div class="marks">Q2a · 9 MARKS</div>
+  <div class="sec-title">PHP <span>CRUD</span></div>
+  <div class="sec-desc">Create, Read, Update, Delete — with MySQL database. Your journal uses a <strong>student</strong> table in <strong>college_mgt_system</strong> database. The exam will ask for something similar. All values added through form interface.</div>
+
+  <div class="tip-box">
+    <strong>Database Setup:</strong> Table name = <code>student</code>, Fields = Rollno (AUTO_INCREMENT), Name, Class, Address, Gender. DB name = college_mgt_system. Password = "" (empty).
+  </div>
+
+  <div class="code-label">DB CONNECTION (use in every file)</div>
+  <div class="code-block">
+    <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+    <pre>&lt;?php
+$servername = "localhost";
+$username   = "root";
+$password   = "";
+$dbname     = "college_mgt_system";
+
+$conn = new mysqli($servername, $username, $password, $dbname);
+
+if($conn-&gt;connect_error) {
+    die("Connection failed: " . $conn-&gt;connect_error);
+}
+?&gt;</pre>
+  </div>
+
+  <div class="code-label">CREATE — registration form (practical66.php)</div>
+  <div class="code-block">
+    <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+    <pre>&lt;!-- registration form --&gt;
+&lt;form action="addData.php" method="get"&gt;
+  Name: &lt;input type="text" name="name"&gt;&lt;br&gt;
+  Class:
+  &lt;select name="class"&gt;
+    &lt;option value="FYBCA"&gt;FYBCA&lt;/option&gt;
+    &lt;option value="SYBCA"&gt;SYBCA&lt;/option&gt;
+    &lt;option value="TYBCA"&gt;TYBCA&lt;/option&gt;
+  &lt;/select&gt;&lt;br&gt;
+  Address: &lt;textarea name="address"&gt;&lt;/textarea&gt;&lt;br&gt;
+  Gender:
+  Male &lt;input type="radio" value="male" name="gender"&gt;
+  Female &lt;input type="radio" value="female" name="gender"&gt;&lt;br&gt;
+  &lt;input type="submit" value="Register"&gt;
+&lt;/form&gt;
+
+&lt;!-- addData.php --&gt;
+&lt;?php
+$conn = new mysqli("localhost","root","","college_mgt_system");
+
+$name    = $_GET["name"];
+$class   = $_GET["class"];
+$address = $_GET["address"];
+$gender  = $_GET["gender"];
+
+$sql = "INSERT INTO student(Name, Class, Address, Gender)
+        VALUES('$name','$class','$address','$gender')";
+
+if($conn-&gt;query($sql) === TRUE) {
+    echo "Record inserted successfully!";
+    echo "&lt;br&gt;&lt;a href='practical66.php'&gt;Go Back&lt;/a&gt;";
+} else {
+    echo "Error: " . $conn-&gt;error;
+}
+$conn-&gt;close();
+?&gt;</pre>
+  </div>
+
+  <div class="code-label">READ — display all students (practical67.php)</div>
+  <div class="code-block">
+    <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+    <pre>&lt;?php
+$conn = new mysqli("localhost","root","","college_mgt_system");
+
+$sql    = "SELECT * FROM student";
+$result = $conn-&gt;query($sql);
+
+if($result-&gt;num_rows &gt; 0) {
+    echo "&lt;table border='1'&gt;
+          &lt;tr&gt;&lt;th&gt;Rollno&lt;/th&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Class&lt;/th&gt;
+          &lt;th&gt;Address&lt;/th&gt;&lt;th&gt;Gender&lt;/th&gt;&lt;/tr&gt;";
+
+    while($row = $result-&gt;fetch_assoc()) {
+        echo "&lt;tr&gt;
+              &lt;td&gt;".$row['Rollno']."&lt;/td&gt;
+              &lt;td&gt;".$row['Name']."&lt;/td&gt;
+              &lt;td&gt;".$row['Class']."&lt;/td&gt;
+              &lt;td&gt;".$row['Address']."&lt;/td&gt;
+              &lt;td&gt;".$row['Gender']."&lt;/td&gt;
+              &lt;/tr&gt;";
+    }
+    echo "&lt;/table&gt;";
+} else {
+    echo "No records found";
+}
+?&gt;</pre>
+  </div>
+
+  <div class="code-label">UPDATE — update by rollno (practical68.php)</div>
+  <div class="code-block">
+    <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+    <pre>&lt;!-- update form --&gt;
+&lt;form action="updateData.php" method="get"&gt;
+  Rollno: &lt;input type="text" name="rollno"&gt;&lt;br&gt;
+  Class:
+  &lt;select name="class"&gt;
+    &lt;option value="FYBCA"&gt;FYBCA&lt;/option&gt;
+    &lt;option value="SYBCA"&gt;SYBCA&lt;/option&gt;
+    &lt;option value="TYBCA"&gt;TYBCA&lt;/option&gt;
+  &lt;/select&gt;&lt;br&gt;
+  Address: &lt;textarea name="address"&gt;&lt;/textarea&gt;&lt;br&gt;
+  &lt;input type="submit" value="Update"&gt;
+&lt;/form&gt;
+
+&lt;!-- updateData.php --&gt;
+&lt;?php
+$conn    = new mysqli("localhost","root","","college_mgt_system");
+$class   = $_GET["class"];
+$address = $_GET["address"];
+$rollno  = $_GET["rollno"];
+
+$sql = "UPDATE student SET Class='$class', Address='$address'
+        WHERE Rollno=$rollno";
+
+if($conn-&gt;query($sql) === TRUE) {
+    echo "Record updated successfully";
+    echo "&lt;br&gt;&lt;a href='practical68.php'&gt;Go Back&lt;/a&gt;";
+} else {
+    echo "Error: " . $conn-&gt;error;
+}
+?&gt;</pre>
+  </div>
+
+  <div class="code-label">DELETE — delete by rollno (practical69.php)</div>
+  <div class="code-block">
+    <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+    <pre>&lt;!-- delete form --&gt;
+&lt;form action="deleteData.php" method="get"&gt;
+  Rollno: &lt;input type="text" name="rollno"&gt;&lt;br&gt;
+  &lt;input type="submit" value="Delete"&gt;
+&lt;/form&gt;
+
+&lt;!-- deleteData.php --&gt;
+&lt;?php
+$conn   = new mysqli("localhost","root","","college_mgt_system");
+$rollno = $_GET["rollno"];
+
+$sql = "DELETE FROM student WHERE Rollno=$rollno";
+
+if($conn-&gt;query($sql) === TRUE) {
+    echo "Record deleted successfully";
+    echo "&lt;br&gt;&lt;a href='practical69.php'&gt;Go Back&lt;/a&gt;";
+} else {
+    echo "Error: " . $conn-&gt;error;
+}
+?&gt;</pre>
+  </div>
+</div>
+
+<!-- ===== Q2b STORAGE / AJAX ===== -->
+<div class="section" id="storage">
+  <div class="marks">Q2b · 6 MARKS · PICK ANY ONE</div>
+  <div class="sec-title">Storage <span>/ AJAX</span></div>
+  <div class="sec-desc">They'll ask for ONE of: Local Storage, Session Storage, Cookies, or AJAX. <strong>Recommendation: Go with Local Storage</strong> — simplest, cleanest code, and it's fully from your journal.</div>
+
+  <div class="code-label">LOCAL STORAGE ⭐ (RECOMMENDED CHOICE)</div>
+  <div class="code-block">
+    <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+    <pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;title&gt;LocalStorage Example&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h2&gt;LocalStorage Demo&lt;/h2&gt;
+
+Key:   &lt;input type="text" id="key"&gt;&lt;br&gt;
+Value: &lt;input type="text" id="message"&gt;&lt;br&gt;
+&lt;input type="button" value="Save" onclick="storeMessage()"&gt;
+&lt;input type="button" value="Check" onclick="checkMsg()"&gt;
+&lt;input type="button" value="Remove" onclick="removeMsg()"&gt;
+
+&lt;p id="displayMsg"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+function storeMessage() {
+    var key = document.getElementById('key').value;
+    var msg = document.getElementById('message').value;
+    localStorage.setItem(key, msg);  // SAVE
+    document.getElementById('displayMsg').innerHTML = "Saved: " + key + " = " + msg;
+}
+
+function checkMsg() {
+    var key   = document.getElementById('key').value;
+    var value = localStorage.getItem(key);  // GET
+    document.getElementById('displayMsg').innerHTML = "Retrieved: " + value;
+}
+
+function removeMsg() {
+    var key = document.getElementById('key').value;
+    localStorage.removeItem(key);  // DELETE
+    document.getElementById('displayMsg').innerHTML = "Removed key: " + key;
+}
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+  </div>
+
+  <div class="code-label">SESSION STORAGE (same as localStorage, different scope)</div>
+  <div class="code-block">
+    <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+    <pre>&lt;script&gt;
+// Just replace localStorage with sessionStorage!
+sessionStorage.setItem("name", "Garvit");   // SAVE
+sessionStorage.getItem("name");             // GET → "Garvit"
+sessionStorage.removeItem("name");          // REMOVE
+sessionStorage.clear();                     // CLEAR ALL
+&lt;/script&gt;
+
+// Difference: sessionStorage clears when browser tab is closed
+// localStorage stays forever (until manually removed)</pre>
+  </div>
+
+  <div class="code-label">COOKIES</div>
+  <div class="code-block">
+    <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+    <pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;script&gt;
+function setCookie() {
+    var user = document.getElementById("username").value;
+    var date = new Date();
+    date.setTime(date.getTime() + (3 * 24 * 60 * 60 * 1000)); // 3 days
+    var expires = date.toUTCString();
+    document.cookie = "username=" + user + ";expires=" + expires + ";path=/";
+    document.getElementById("result").innerHTML = "Cookie set!";
+}
+
+function listCookies() {
+    document.getElementById("result").innerHTML = document.cookie;
+}
+&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Cookies Example&lt;/h1&gt;
+Username: &lt;input type="text" id="username"&gt;&lt;br&gt;&lt;br&gt;
+&lt;input type="button" value="Set Cookie" onclick="setCookie()"&gt;
+&lt;input type="button" value="List Cookies" onclick="listCookies()"&gt;
+&lt;p id="result"&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+  </div>
+
+  <div class="code-label">AJAX (load text from file)</div>
+  <div class="code-block">
+    <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+    <pre>&lt;!-- Make sure data.txt exists in the same folder --&gt;
+&lt;script&gt;
+function loadData() {
+    var httpObject = new XMLHttpRequest();
+    httpObject.open('GET', 'data.txt', true);
+    httpObject.send();
+
+    httpObject.onload = function() {
+        if(httpObject.status === 200) {
+            document.getElementById('data').innerHTML = httpObject.responseText;
+        } else {
+            document.getElementById('data').innerHTML = 'Failed to load';
+        }
+    };
+}
+&lt;/script&gt;
+
+&lt;button onclick="loadData()"&gt;Load Data&lt;/button&gt;
+&lt;div id="data"&gt;&lt;/div&gt;</pre>
+  </div>
+
+  <div class="quick-grid">
+    <div class="quick-card">
+      <h4>STORAGE COMPARISON</h4>
+      <ul>
+        <li>localStorage → permanent</li>
+        <li>sessionStorage → tab only</li>
+        <li>Cookies → has expiry date</li>
+        <li>All stored in browser</li>
+        <li>setItem / getItem / removeItem</li>
+      </ul>
+    </div>
+    <div class="quick-card">
+      <h4>AJAX KEY POINTS</h4>
+      <ul>
+        <li>XMLHttpRequest = XHR object</li>
+        <li>.open(method, url, async)</li>
+        <li>.send() → sends request</li>
+        <li>status 200 = OK</li>
+        <li>responseText = file content</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Q2c LARAVEL ===== -->
+<div class="section" id="laravel">
+  <div class="marks">Q2c · 12 MARKS — HIGHEST!</div>
+  <div class="sec-title">Laravel <span>MVC CRUD</span></div>
+  <div class="sec-desc">This is the most important section — 12 marks! Laravel follows MVC: Model (database), View (HTML), Controller (logic). You need to show: .env setup, routes, controller, model, and views for CRUD.</div>
+
+  <div class="warn-box">
+    <strong>Setup order matters!</strong> Create project → Configure .env → Create Model+Migration → Run Migration → Create Controller → Set up Routes → Create Views.
+  </div>
+
+  <div class="sec-title" style="font-size:18px; margin-bottom:16px">Step-by-Step Setup</div>
+
+  <div class="laravel-step">
+    <div class="ls-num">1</div>
+    <div class="ls-body">
+      <h4>Create Laravel Project</h4>
+      <p><span class="inline-code">composer create-project laravel/laravel myapp</span><br>then <span class="inline-code">cd myapp</span> and <span class="inline-code">php artisan serve</span></p>
+    </div>
+  </div>
+  <div class="laravel-step">
+    <div class="ls-num">2</div>
+    <div class="ls-body">
+      <h4>Configure .env file</h4>
+      <p>Open <span class="inline-code">.env</span> and set: DB_DATABASE=your_db, DB_USERNAME=root, DB_PASSWORD= (leave blank). Also run <span class="inline-code">php artisan key:generate</span> if needed.</p>
+    </div>
+  </div>
+  <div class="laravel-step">
+    <div class="ls-num">3</div>
+    <div class="ls-body">
+      <h4>Create Model + Migration</h4>
+      <p><span class="inline-code">php artisan make:model Student -m</span> — this creates the model AND migration file at once.</p>
+    </div>
+  </div>
+  <div class="laravel-step">
+    <div class="ls-num">4</div>
+    <div class="ls-body">
+      <h4>Edit Migration, Run it</h4>
+      <p>Add your columns in the migration file (name, email, phone). Then run <span class="inline-code">php artisan migrate</span> to create table in DB.</p>
+    </div>
+  </div>
+  <div class="laravel-step">
+    <div class="ls-num">5</div>
+    <div class="ls-body">
+      <h4>Create Controller</h4>
+      <p><span class="inline-code">php artisan make:controller StudentController</span> — then write add, list, delete, update functions inside it.</p>
+    </div>
+  </div>
+  <div class="laravel-step">
+    <div class="ls-num">6</div>
+    <div class="ls-body">
+      <h4>Set up Routes in web.php</h4>
+      <p>Add routes for GET/POST → controller functions. Route::get, Route::post, Route::view.</p>
+    </div>
+  </div>
+  <div class="laravel-step">
+    <div class="ls-num">7</div>
+    <div class="ls-body">
+      <h4>Create Blade Views</h4>
+      <p>In <span class="inline-code">resources/views/</span> folder create .blade.php files. Use <span class="inline-code">@csrf</span> in every form, <span class="inline-code">@foreach</span> to loop data, <span class="inline-code">{{ $var }}</span> to print variables.</p>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="code-label">.ENV — DATABASE CONFIG</div>
+  <div class="code-block">
+    <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+    <pre>DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=college_mgt_system
+DB_USERNAME=root
+DB_PASSWORD=</pre>
+  </div>
+
+  <div class="code-label">MIGRATION FILE (database/migrations/xxxx_create_students_table.php)</div>
+  <div class="code-block">
+    <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+    <pre>public function up(): void
+{
+    Schema::create('students', function (Blueprint $table) {
+        $table-&gt;id();
+        $table-&gt;string('name');
+        $table-&gt;string('email');
+        $table-&gt;string('phone');
+        $table-&gt;timestamps();
+    });
+}</pre>
+  </div>
+
+  <div class="code-label">STUDENT CONTROLLER — FULL CRUD (app/Http/Controllers/StudentController.php)</div>
+  <div class="code-block">
+    <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+    <pre>&lt;?php
+namespace App\Http\Controllers;
+use Illuminate\Http\Request;
+use App\Models\Student;
+
+class StudentController extends Controller
+{
+    // ADD
+    function add(Request $request) {
+        $student        = new Student();
+        $student-&gt;name  = $request-&gt;name;
+        $student-&gt;email = $request-&gt;email;
+        $student-&gt;phone = $request-&gt;phone;
+        $student-&gt;save();
+        return redirect("listStudent");
+    }
+
+    // LIST (READ)
+    function list() {
+        $studentdata = Student::all();
+        return view('list-student', ["student123" =&gt; $studentdata]);
+    }
+
+    // DELETE
+    function deleteStudent($id) {
+        Student::where('id', $id)-&gt;delete();
+        return redirect("listStudent");
+    }
+
+    // SHOW UPDATE FORM
+    function updateStudent($id) {
+        $student = Student::find($id);
+        return view("updateform", ['studentdata' =&gt; $student]);
+    }
+
+    // PROCESS UPDATE
+    function updateform($id, Request $request) {
+        $student        = Student::find($id);
+        $student-&gt;name  = $request-&gt;name;
+        $student-&gt;email = $request-&gt;email;
+        $student-&gt;phone = $request-&gt;phone;
+        $student-&gt;save();
+        return redirect("listStudent");
+    }
+}</pre>
+  </div>
+
+  <div class="code-label">ROUTES (routes/web.php)</div>
+  <div class="code-block">
+    <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+    <pre>&lt;?php
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\StudentController;
+
+Route::get('/', function() { return view('welcome'); });
+
+Route::view('addStudent', 'add-student');             // show add form
+Route::post('add', [StudentController::class, 'add']); // process add
+
+Route::get('listStudent', [StudentController::class, 'list']); // show list
+
+Route::get('delete/{id}', [StudentController::class, 'deleteStudent']); // delete
+
+Route::get('update/{id}', [StudentController::class, 'updateStudent']); // show update form
+Route::post('updateform/{id}', [StudentController::class, 'updateform']); // process update</pre>
+  </div>
+
+  <div class="code-label">ADD STUDENT VIEW (resources/views/add-student.blade.php)</div>
+  <div class="code-block">
+    <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+    <pre>&lt;div&gt;
+  &lt;h1&gt;ADD NEW STUDENT&lt;/h1&gt;
+  &lt;form action="/add" method="POST"&gt;
+    @csrf
+    &lt;input type="text" name="name" placeholder="Enter Name"&gt; &lt;br&gt;&lt;br&gt;
+    &lt;input type="text" name="email" placeholder="Enter Email"&gt; &lt;br&gt;&lt;br&gt;
+    &lt;input type="text" name="phone" placeholder="Enter Phone"&gt; &lt;br&gt;&lt;br&gt;
+    &lt;input type="submit" value="Add Student"&gt;
+  &lt;/form&gt;
+&lt;/div&gt;</pre>
+  </div>
+
+  <div class="code-label">LIST VIEW (resources/views/list-student.blade.php)</div>
+  <div class="code-block">
+    <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+    <pre>&lt;div&gt;
+  &lt;h1&gt;STUDENT LIST&lt;/h1&gt;
+  &lt;a href="/addStudent"&gt;Add New Student&lt;/a&gt;
+  &lt;table border="1"&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Name&lt;/td&gt;
+      &lt;td&gt;Email&lt;/td&gt;
+      &lt;td&gt;Phone&lt;/td&gt;
+      &lt;td&gt;Actions&lt;/td&gt;
+    &lt;/tr&gt;
+    @foreach($student123 as $stu)
+    &lt;tr&gt;
+      &lt;td&gt;{{ $stu-&gt;name }}&lt;/td&gt;
+      &lt;td&gt;{{ $stu-&gt;email }}&lt;/td&gt;
+      &lt;td&gt;{{ $stu-&gt;phone }}&lt;/td&gt;
+      &lt;td&gt;
+        &lt;a href="delete/{{ $stu-&gt;id }}"&gt;Delete&lt;/a&gt;
+        &lt;a href="update/{{ $stu-&gt;id }}"&gt;Update&lt;/a&gt;
+      &lt;/td&gt;
+    &lt;/tr&gt;
+    @endforeach
+  &lt;/table&gt;
+&lt;/div&gt;</pre>
+  </div>
+
+  <div class="code-label">UPDATE FORM VIEW (resources/views/updateform.blade.php)</div>
+  <div class="code-block">
+    <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+    <pre>&lt;div&gt;
+  &lt;h1&gt;UPDATE STUDENT&lt;/h1&gt;
+  &lt;form action="/updateform/{{$studentdata-&gt;id}}" method="post"&gt;
+    @csrf
+    &lt;input type="text" name="name" value="{{$studentdata-&gt;name}}"&gt; &lt;br&gt;&lt;br&gt;
+    &lt;input type="text" name="email" value="{{$studentdata-&gt;email}}"&gt; &lt;br&gt;&lt;br&gt;
+    &lt;input type="text" name="phone" value="{{$studentdata-&gt;phone}}"&gt; &lt;br&gt;&lt;br&gt;
+    &lt;input type="submit" value="Update Student"&gt;
+  &lt;/form&gt;
+&lt;/div&gt;</pre>
+  </div>
+
+  <div class="tip-box">
+    <strong>Remember in Blade templates:</strong> Always use @csrf inside POST forms. Use {{ $var }} to print. Use @foreach($arr as $item) to loop. Views are in resources/views/ folder with .blade.php extension.
+  </div>
+</div>
+
+<!-- ===== Q3 JAVASCRIPT ===== -->
+<div class="section" id="js">
+  <div class="marks">Q3 · 5+5 = 10 MARKS</div>
+  <div class="sec-title">JavaScript <span>Practicals</span></div>
+  <div class="sec-desc">Two JavaScript questions, 5 marks each. From your journal, likely topics: Calculator, Key Events, Mouse Events, Functions, DOM manipulation. These are similar to your lab session codes.</div>
+
+  <div class="code-label">CALCULATOR ⭐ (most likely Q3 question)</div>
+  <div class="code-block">
+    <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+    <pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;Calculator&lt;/title&gt;
+  &lt;script&gt;
+    var val = "";
+
+    function numbClick(n) {
+        document.getElementById("t1").value += n;
+    }
+    function operationClick(o) {
+        val += document.getElementById("t1").value + o;
+        document.getElementById("t1").value = "";
+    }
+    function equalClick() {
+        val += document.getElementById("t1").value;
+        document.getElementById("t1").value = eval(val);
+        val = "";
+    }
+    function reset() {
+        val = "";
+        document.getElementById("t1").value = "";
+    }
+  &lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Calculator&lt;/h1&gt;
+  &lt;input type="text" id="t1"&gt;&lt;br&gt;&lt;br&gt;
+
+  &lt;button onclick="numbClick('1')"&gt;1&lt;/button&gt;
+  &lt;button onclick="numbClick('2')"&gt;2&lt;/button&gt;
+  &lt;button onclick="numbClick('3')"&gt;3&lt;/button&gt;
+  &lt;button onclick="operationClick('+')"&gt;+&lt;/button&gt;&lt;br&gt;
+
+  &lt;button onclick="numbClick('4')"&gt;4&lt;/button&gt;
+  &lt;button onclick="numbClick('5')"&gt;5&lt;/button&gt;
+  &lt;button onclick="numbClick('6')"&gt;6&lt;/button&gt;
+  &lt;button onclick="operationClick('-')"&gt;-&lt;/button&gt;&lt;br&gt;
+
+  &lt;button onclick="numbClick('7')"&gt;7&lt;/button&gt;
+  &lt;button onclick="numbClick('8')"&gt;8&lt;/button&gt;
+  &lt;button onclick="numbClick('9')"&gt;9&lt;/button&gt;
+  &lt;button onclick="operationClick('*')"&gt;*&lt;/button&gt;&lt;br&gt;
+
+  &lt;button onclick="reset()"&gt;C&lt;/button&gt;
+  &lt;button onclick="numbClick('0')"&gt;0&lt;/button&gt;
+  &lt;button onclick="equalClick()"&gt;=&lt;/button&gt;
+  &lt;button onclick="operationClick('/')"&gt;/&lt;/button&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+  </div>
+
+  <div class="code-label">KEY EVENTS</div>
+  <div class="code-block">
+    <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+    <pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+  &lt;input type="text" id="myName" placeholder="Enter Your Name"&gt;
+  &lt;p id="status"&gt;Status: Waiting...&lt;/p&gt;
+
+  &lt;script&gt;
+    const name = document.getElementById('myName');
+    const stat = document.getElementById('status');
+
+    name.onkeydown = function() {
+        stat.innerHTML = "Key is DOWN";
+        stat.style.backgroundColor = "lightyellow";
+    }
+    name.onkeyup = function() {
+        stat.innerHTML = "Key is RELEASED";
+        stat.style.backgroundColor = "white";
+    }
+    name.onkeypress = function() {
+        stat.innerHTML = "Key was PRESSED";
+    }
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+  </div>
+
+  <div class="code-label">MOUSE EVENTS</div>
+  <div class="code-block">
+    <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+    <pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+  &lt;div id="box" style="width:200px; height:200px; background:lightblue;"&gt;
+    Hover or click me!
+  &lt;/div&gt;
+  &lt;p id="result"&gt;Status: waiting&lt;/p&gt;
+
+  &lt;script&gt;
+    var box = document.getElementById("box");
+    var res = document.getElementById("result");
+
+    box.onmouseover = function() {
+        res.innerHTML = "Mouse is OVER the box";
+        box.style.background = "orange";
+    }
+    box.onmouseout = function() {
+        res.innerHTML = "Mouse LEFT the box";
+        box.style.background = "lightblue";
+    }
+    box.onclick = function() {
+        res.innerHTML = "Box was CLICKED!";
+    }
+    box.ondblclick = function() {
+        res.innerHTML = "Box was DOUBLE CLICKED!";
+    }
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+  </div>
+
+  <div class="code-label">FUNCTIONS + DOM (change background / show alert)</div>
+  <div class="code-block">
+    <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+    <pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+  &lt;h1 id="heading"&gt;Hello!&lt;/h1&gt;
+  &lt;button onclick="changeColor()"&gt;Change Color&lt;/button&gt;
+  &lt;button onclick="changeBg()"&gt;Change Background&lt;/button&gt;
+  &lt;button onclick="showAlert()"&gt;Show Alert&lt;/button&gt;
+
+  &lt;script&gt;
+    function changeColor() {
+        document.getElementById("heading").style.color = "red";
+    }
+    function changeBg() {
+        document.body.style.backgroundColor = "lightgreen";
+    }
+    function showAlert() {
+        alert("Hello from JavaScript!");
+    }
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+  </div>
+
+  <div class="code-label">BILL CALCULATOR (Grand Vista Hotel — practice code from journal)</div>
+  <div class="code-block">
+    <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+    <pre>&lt;script&gt;
+function check() {
+    var days   = parseInt(document.getElementById("day").value);
+    var charge = parseFloat(document.getElementById("charges").value);
+    var total  = days * charge;
+
+    if(total &gt; 15000) {
+        var discount = total - (total * 0.07);  // 7% discount
+        document.getElementById("output").innerHTML =
+            "&lt;h3&gt;Total after 7% discount: Rs. " + discount + "&lt;/h3&gt;";
+    } else {
+        document.getElementById("output").innerHTML =
+            "&lt;h3&gt;Total: Rs. " + total + "&lt;/h3&gt;";
+    }
+}
+&lt;/script&gt;
+
+&lt;body&gt;
+  Days: &lt;input type="text" id="day"&gt;&lt;br&gt;
+  Room Charge/day: &lt;input type="text" id="charges"&gt;&lt;br&gt;
+  &lt;button onclick="check()"&gt;Calculate&lt;/button&gt;
+  &lt;div id="output"&gt;&lt;/div&gt;
+&lt;/body&gt;</pre>
+  </div>
+</div>
+
+<!-- ===== VIVA ===== -->
+<div class="section" id="viva">
+  <div class="marks">COMPONENT 2 · 16 MARKS</div>
+  <div class="sec-title">Viva <span>Questions</span></div>
+  <div class="sec-desc">Tap each question to reveal the answer. Study these — they'll cover concepts from every topic in the practical exam.</div>
+
+  <div class="viva-card" onclick="toggleViva(this)">
+    <div class="viva-q">What is XML? What is it used for? <span class="toggle">+</span></div>
+    <div class="viva-a">XML stands for eXtensible Markup Language. It is used to store and transport data. Unlike HTML, XML uses custom tags defined by the user. It does not have predefined tags. It is platform-independent and used for data sharing between different systems.</div>
+  </div>
+
+  <div class="viva-card" onclick="toggleViva(this)">
+    <div class="viva-q">What is the difference between XML and HTML? <span class="toggle">+</span></div>
+    <div class="viva-a">HTML is used to display data in a browser. XML is used to store and transport data. HTML has predefined tags like &lt;h1&gt;, &lt;p&gt;. XML has user-defined tags. HTML is not case-sensitive; XML IS case-sensitive. HTML doesn't require closing tags in some cases; XML requires all tags to be properly closed.</div>
+  </div>
+
+  <div class="viva-card" onclick="toggleViva(this)">
+    <div class="viva-q">What is Bootstrap? Why do we use it? <span class="toggle">+</span></div>
+    <div class="viva-a">Bootstrap is a free, open-source CSS framework. It helps build responsive and mobile-friendly websites quickly. It provides ready-made classes for grids, buttons, cards, navbars etc. It uses a 12-column grid system. We use it to save time and make websites look professional without writing too much CSS.</div>
+  </div>
+
+  <div class="viva-card" onclick="toggleViva(this)">
+    <div class="viva-q">What is the Bootstrap grid system? <span class="toggle">+</span></div>
+    <div class="viva-a">Bootstrap uses a 12-column grid system. The structure is: container → row → columns. Column classes like col-md-4 take 4 out of 12 columns. col-md-6 takes half the width. All column numbers in a row should add up to 12. It is responsive — columns stack vertically on small screens.</div>
+  </div>
+
+  <div class="viva-card" onclick="toggleViva(this)">
+    <div class="viva-q">What is PHP? <span class="toggle">+</span></div>
+    <div class="viva-a">PHP stands for Hypertext Preprocessor. It is a server-side scripting language used for web development. PHP code runs on the server and sends HTML output to the browser. It can interact with databases (like MySQL), handle forms, and manage sessions and cookies. PHP files have .php extension.</div>
+  </div>
+
+  <div class="viva-card" onclick="toggleViva(this)">
+    <div class="viva-q">What is CRUD? <span class="toggle">+</span></div>
+    <div class="viva-a">CRUD stands for Create, Read, Update, Delete. These are the four basic operations performed on a database. In PHP with MySQL: Create = INSERT query, Read = SELECT query, Update = UPDATE query, Delete = DELETE query. These operations are the foundation of any data-driven web application.</div>
+  </div>
+
+  <div class="viva-card" onclick="toggleViva(this)">
+    <div class="viva-q">What is the difference between GET and POST method? <span class="toggle">+</span></div>
+    <div class="viva-a">GET sends data in the URL (visible to user). POST sends data in the request body (not visible in URL). GET is less secure; POST is more secure. GET has URL length limits; POST can send larger data. GET is used for fetching data; POST is used for sending sensitive data like passwords.</div>
+  </div>
+
+  <div class="viva-card" onclick="toggleViva(this)">
+    <div class="viva-q">What is Local Storage? How is it different from Session Storage? <span class="toggle">+</span></div>
+    <div class="viva-a">Both are Web Storage APIs that store data in the browser as key-value pairs. Local Storage: data persists even after the browser is closed — it stays until manually deleted. Session Storage: data is cleared when the browser tab or window is closed. Both use setItem(), getItem(), removeItem() methods. Local storage is for long-term, session storage is for short-term data.</div>
+  </div>
+
+  <div class="viva-card" onclick="toggleViva(this)">
+    <div class="viva-q">What are Cookies? <span class="toggle">+</span></div>
+    <div class="viva-a">Cookies are small pieces of data stored in the browser by a website. They have an expiry date — after which they are automatically deleted. Cookies are sent to the server with every request (unlike local storage). They are used for storing login sessions, user preferences etc. Syntax: document.cookie = "key=value;expires=date;path=/"</div>
+  </div>
+
+  <div class="viva-card" onclick="toggleViva(this)">
+    <div class="viva-q">What is AJAX? <span class="toggle">+</span></div>
+    <div class="viva-a">AJAX stands for Asynchronous JavaScript and XML. It allows web pages to be updated without reloading the entire page. It uses the XMLHttpRequest object to send and receive data from the server in the background. AJAX makes web applications faster and more interactive. Status code 200 means success.</div>
+  </div>
+
+  <div class="viva-card" onclick="toggleViva(this)">
+    <div class="viva-q">What is MVC? Explain with Laravel example. <span class="toggle">+</span></div>
+    <div class="viva-a">MVC stands for Model-View-Controller. Model handles database operations (e.g., Student model). View handles the HTML display (Blade templates in resources/views/). Controller handles the business logic and connects Model and View. In Laravel: User sends request → Route directs to Controller → Controller uses Model → returns data to View → View displayed to user.</div>
+  </div>
+
+  <div class="viva-card" onclick="toggleViva(this)">
+    <div class="viva-q">What is Laravel? <span class="toggle">+</span></div>
+    <div class="viva-a">Laravel is a PHP web framework that follows MVC architecture. It makes web development easier with features like Eloquent ORM (for database), Blade templating engine (for views), Artisan CLI (for commands), built-in routing, and migrations. It is built on top of PHP and uses Composer for package management.</div>
+  </div>
+
+  <div class="viva-card" onclick="toggleViva(this)">
+    <div class="viva-q">What is Eloquent ORM in Laravel? <span class="toggle">+</span></div>
+    <div class="viva-a">Eloquent is Laravel's built-in ORM (Object Relational Mapping). It allows you to interact with the database using PHP objects instead of writing raw SQL queries. Example: Student::all() gets all students. Student::find($id) finds one student. Student::where('id',$id)->delete() deletes a student. It maps each database table to a Model class.</div>
+  </div>
+
+  <div class="viva-card" onclick="toggleViva(this)">
+    <div class="viva-q">What is @csrf in Laravel forms? <span class="toggle">+</span></div>
+    <div class="viva-a">@csrf is a Blade directive that generates a CSRF (Cross-Site Request Forgery) token hidden field in forms. Laravel uses this token to verify that form submissions come from the application itself and not from an external attacker. Without @csrf in a POST form, Laravel will reject the request with a 419 error. It must be placed inside every POST form.</div>
+  </div>
+
+  <div class="viva-card" onclick="toggleViva(this)">
+    <div class="viva-q">What is a migration in Laravel? <span class="toggle">+</span></div>
+    <div class="viva-a">Migrations are like version control for your database. They are PHP files that define the structure of database tables. Instead of manually creating tables in phpMyAdmin, you define them in migration files and run php artisan migrate to create them. The up() method creates the table; the down() method drops it. This makes database structure shareable across teams.</div>
+  </div>
+
+  <div class="viva-card" onclick="toggleViva(this)">
+    <div class="viva-q">What is the difference between localStorage, sessionStorage, and cookies? <span class="toggle">+</span></div>
+    <div class="viva-a">localStorage: Stored permanently in browser, no expiry, not sent to server, ~5MB. sessionStorage: Cleared when tab closes, not sent to server, ~5MB. Cookies: Have expiry date, ARE sent to server with every request, ~4KB. Use localStorage for user preferences, sessionStorage for one-time data, cookies for authentication/session management.</div>
+  </div>
+</div>
+</div><!-- end content -->
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById(id).classList.add('active');
+}
+
+function toggleViva(card) {
+  card.classList.toggle('open');
+}
+
+function copyCode(btn) {
+  const code = btn.nextElementSibling.textContent;
+  navigator.clipboard.writeText(code).then(() => {
+    btn.textContent = 'COPIED!';
+    btn.style.background = 'rgba(34,197,94,0.2)';
+    btn.style.color = '#22c55e';
+    setTimeout(() => {
+      btn.textContent = 'COPY';
+      btn.style.background = '';
+      btn.style.color = '';
+    }, 2000);
+  });
+}
+</script>
+</body>
+</html>
